@@ -1,0 +1,879 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%">
+  <defs>
+    <!-- Icon Drop Shadow -->
+    <filter id="icon-shadow" x="-8%" y="-6%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#021024" flood-opacity="0.45" />
+    </filter>
+
+    <!-- Soft Drop Shadow for Character & Elements -->
+    <filter id="soft-shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="4" dy="12" stdDeviation="12" flood-color="#010d1f" flood-opacity="0.55" />
+    </filter>
+
+    <!-- Card Shadow -->
+    <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="10" stdDeviation="10" flood-color="#010e21" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Glow Filters -->
+    <filter id="cyan-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+
+    <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+
+    <filter id="subtle-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+
+    <filter id="yellow-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ffee55" flood-opacity="0.6" />
+    </filter>
+
+    <!-- Squircle Clip Path -->
+    <clipPath id="squircle-clip">
+      <rect x="36" y="36" width="952" height="952" rx="216" ry="216" />
+    </clipPath>
+
+    <!-- Background & Rim Gradients -->
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="95%" y2="95%">
+      <stop offset="0%" stop-color="#5cfce2" />
+      <stop offset="25%" stop-color="#00b4cc" />
+      <stop offset="65%" stop-color="#06376e" />
+      <stop offset="100%" stop-color="#041b42" />
+    </linearGradient>
+
+    <radialGradient id="bg-radial" cx="24%" cy="22%" r="82%" fx="20%" fy="18%">
+      <stop offset="0%" stop-color="#00e5be" />
+      <stop offset="22%" stop-color="#00a8ad" />
+      <stop offset="52%" stop-color="#045178" />
+      <stop offset="82%" stop-color="#042449" />
+      <stop offset="100%" stop-color="#021329" />
+    </radialGradient>
+
+    <linearGradient id="streak-tl" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1affd5" stop-opacity="0" />
+      <stop offset="45%" stop-color="#47ffe0" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#1affd5" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="streak-br" x1="0%" y1="50%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ffd5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#4dffea" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00b7ff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Foliage Gradients -->
+    <linearGradient id="leaf-left-lit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c6f74d" />
+      <stop offset="55%" stop-color="#7ed428" />
+      <stop offset="100%" stop-color="#3f9417" />
+    </linearGradient>
+
+    <linearGradient id="leaf-left-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7fd629" />
+      <stop offset="55%" stop-color="#439e1a" />
+      <stop offset="100%" stop-color="#1d590d" />
+    </linearGradient>
+
+    <linearGradient id="leaf-right-main-top" x1="15%" y1="0%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#e3ff54" />
+      <stop offset="45%" stop-color="#90e028" />
+      <stop offset="100%" stop-color="#499e14" />
+    </linearGradient>
+
+    <linearGradient id="leaf-right-main-bot" x1="0%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#80d422" />
+      <stop offset="60%" stop-color="#4ca315" />
+      <stop offset="100%" stop-color="#25630a" />
+    </linearGradient>
+
+    <!-- Branch Gradients -->
+    <linearGradient id="branch-body" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e3a65c" />
+      <stop offset="28%" stop-color="#b8742d" />
+      <stop offset="68%" stop-color="#7a4212" />
+      <stop offset="100%" stop-color="#381a04" />
+    </linearGradient>
+
+    <linearGradient id="branch-bark-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6e380f" />
+      <stop offset="100%" stop-color="#2b1202" />
+    </linearGradient>
+
+    <!-- Chameleon Skin & Pattern Gradients -->
+    <radialGradient id="body-turq" cx="38%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#52fff5" />
+      <stop offset="38%" stop-color="#17d4e8" />
+      <stop offset="78%" stop-color="#0992c2" />
+      <stop offset="100%" stop-color="#065f96" />
+    </radialGradient>
+
+    <radialGradient id="head-turq" cx="42%" cy="25%" r="72%">
+      <stop offset="0%" stop-color="#66fff8" />
+      <stop offset="35%" stop-color="#1ddbf0" />
+      <stop offset="75%" stop-color="#0a99c9" />
+      <stop offset="100%" stop-color="#076499" />
+    </radialGradient>
+
+    <linearGradient id="belly-mint" x1="35%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#eefad2" />
+      <stop offset="40%" stop-color="#a8ebb8" />
+      <stop offset="75%" stop-color="#42c4b0" />
+      <stop offset="100%" stop-color="#0d7e99" />
+    </linearGradient>
+
+    <linearGradient id="chin-mint" x1="50%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#35e8e2" />
+      <stop offset="50%" stop-color="#9df0c4" />
+      <stop offset="85%" stop-color="#e9fad1" />
+      <stop offset="100%" stop-color="#b8e0a8" />
+    </linearGradient>
+
+    <linearGradient id="cobalt-stripe" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#1774eb" />
+      <stop offset="55%" stop-color="#0d52bf" />
+      <stop offset="100%" stop-color="#062f82" />
+    </linearGradient>
+
+    <radialGradient id="yellow-spot" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f2ff66" />
+      <stop offset="65%" stop-color="#c5eb36" />
+      <stop offset="100%" stop-color="#7ec43b" />
+    </radialGradient>
+
+    <linearGradient id="spine-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#d8ff8a" />
+      <stop offset="55%" stop-color="#7be376" />
+      <stop offset="100%" stop-color="#20a36c" />
+    </linearGradient>
+
+    <radialGradient id="limb-turq" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#4ff7ed" />
+      <stop offset="50%" stop-color="#12c0db" />
+      <stop offset="100%" stop-color="#0770a6" />
+    </radialGradient>
+
+    <radialGradient id="toe-grad" cx="35%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#5effef" />
+      <stop offset="50%" stop-color="#15c8de" />
+      <stop offset="100%" stop-color="#06689e" />
+    </radialGradient>
+
+    <!-- Eye Gradients -->
+    <radialGradient id="eyelid-ring" cx="38%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#63fff5" />
+      <stop offset="48%" stop-color="#19d3e8" />
+      <stop offset="85%" stop-color="#0884b5" />
+      <stop offset="100%" stop-color="#05517a" />
+    </radialGradient>
+
+    <radialGradient id="sclera-grad" cx="38%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#e3eff2" />
+      <stop offset="85%" stop-color="#a8c3cc" />
+      <stop offset="100%" stop-color="#6b8894" />
+    </radialGradient>
+
+    <radialGradient id="iris-grad" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#c8ff3d" />
+      <stop offset="45%" stop-color="#5be019" />
+      <stop offset="78%" stop-color="#1b8c0b" />
+      <stop offset="100%" stop-color="#093b04" />
+    </radialGradient>
+
+    <!-- Mouth & Tongue Gradients -->
+    <linearGradient id="mouth-cavity" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#450615" />
+      <stop offset="55%" stop-color="#7d152e" />
+      <stop offset="100%" stop-color="#a82846" />
+    </linearGradient>
+
+    <linearGradient id="tongue-main" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#ff9eb3" />
+      <stop offset="42%" stop-color="#f55878" />
+      <stop offset="80%" stop-color="#cf294f" />
+      <stop offset="100%" stop-color="#8f1131" />
+    </linearGradient>
+
+    <linearGradient id="tongue-curl" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffb5c6" />
+      <stop offset="45%" stop-color="#f7607f" />
+      <stop offset="85%" stop-color="#c9244b" />
+      <stop offset="100%" stop-color="#87102e" />
+    </linearGradient>
+
+    <!-- Note Card Gradients -->
+    <linearGradient id="card-face" x1="80%" y1="5%" x2="15%" y2="95%">
+      <stop offset="0%" stop-color="#fff9e6" />
+      <stop offset="55%" stop-color="#fae4b8" />
+      <stop offset="100%" stop-color="#ebd09b" />
+    </linearGradient>
+
+    <linearGradient id="card-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d6b47c" />
+      <stop offset="100%" stop-color="#a8824a" />
+    </linearGradient>
+
+    <linearGradient id="card-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b89b72" />
+      <stop offset="100%" stop-color="#cbb089" />
+    </linearGradient>
+
+    <!-- Yellow Excitement Marks -->
+    <linearGradient id="spark-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffa8" />
+      <stop offset="60%" stop-color="#fae242" />
+      <stop offset="100%" stop-color="#e0b819" />
+    </linearGradient>
+
+    <!-- Scale Texture Pattern -->
+    <pattern id="pebble-scales" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <circle cx="8" cy="8" r="5.5" fill="#ffffff" fill-opacity="0.13" />
+      <circle cx="8" cy="8" r="5.5" fill="none" stroke="#04476e" stroke-width="1.2" stroke-opacity="0.22" />
+      <circle cx="21" cy="10" r="4.8" fill="#ffffff" fill-opacity="0.11" />
+      <circle cx="21" cy="10" r="4.8" fill="none" stroke="#04476e" stroke-width="1.1" stroke-opacity="0.2" />
+      <circle cx="13" cy="20" r="5.2" fill="#ffffff" fill-opacity="0.12" />
+      <circle cx="13" cy="20" r="5.2" fill="none" stroke="#04476e" stroke-width="1.2" stroke-opacity="0.22" />
+      <circle cx="2" cy="21" r="3.8" fill="#ffffff" fill-opacity="0.1" />
+    </pattern>
+
+    <!-- Fine Scale Pattern for Face & Limbs -->
+    <pattern id="fine-scales" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <circle cx="5" cy="5" r="3.4" fill="#ffffff" fill-opacity="0.15" />
+      <circle cx="5" cy="5" r="3.4" fill="none" stroke="#033e63" stroke-width="0.9" stroke-opacity="0.24" />
+      <circle cx="13" cy="7" r="3" fill="#ffffff" fill-opacity="0.13" />
+      <circle cx="13" cy="7" r="3" fill="none" stroke="#033e63" stroke-width="0.9" stroke-opacity="0.22" />
+      <circle cx="8" cy="13" r="3.2" fill="#ffffff" fill-opacity="0.14" />
+      <circle cx="8" cy="13" r="3.2" fill="none" stroke="#033e63" stroke-width="0.9" stroke-opacity="0.22" />
+    </pattern>
+  </defs>
+
+  <!-- ==================== APP ICON SQUIRCLE FRAME ==================== -->
+  <g filter="url(#icon-shadow)">
+    <!-- Outer Bevel Rim -->
+    <rect x="36" y="36" width="952" height="952" rx="216" ry="216" fill="url(#rim-grad)" />
+    <!-- Inner Bevel Lip -->
+    <rect x="44" y="44" width="936" height="936" rx="209" ry="209" fill="#031a38" />
+    <!-- Main Icon Background -->
+    <rect x="48" y="48" width="928" height="928" rx="205" ry="205" fill="url(#bg-radial)" />
+  </g>
+
+  <!-- ==================== CLIPPED SCENE CONTENT ==================== -->
+  <g clip-path="url(#squircle-clip)">
+    <!-- Background Ambient Glow Orbs -->
+    <ellipse cx="220" cy="200" rx="220" ry="150" transform="rotate(-32 220 200)" fill="#1affdc" opacity="0.28" filter="url(#cyan-glow)" />
+    <ellipse cx="670" cy="885" rx="190" ry="70" transform="rotate(-15 670 885)" fill="#00f2fe" opacity="0.32" filter="url(#cyan-glow)" />
+
+    <!-- Top-Left Glowing Light Streak -->
+    <path d="M 110 315 Q 200 190 340 135 Q 225 215 110 315 Z" fill="url(#streak-tl)" filter="url(#cyan-glow)" />
+    <path d="M 135 288 Q 210 198 318 148" fill="none" stroke="#9effef" stroke-width="4.5" stroke-linecap="round" opacity="0.8" filter="url(#subtle-blur)" />
+
+    <!-- Bottom-Right Glowing Light Streak -->
+    <path d="M 520 932 Q 675 902 805 808 Q 685 882 520 932 Z" fill="url(#streak-br)" filter="url(#cyan-glow)" />
+    <path d="M 565 916 Q 680 890 778 824" fill="none" stroke="#b5fff6" stroke-width="5" stroke-linecap="round" opacity="0.9" filter="url(#subtle-blur)" />
+
+    <!-- ==================== LEFT BACKGROUND LEAVES ==================== -->
+    <g id="left-foliage" filter="url(#soft-shadow)">
+      <!-- Left Twig -->
+      <path d="M 114 606 Q 96 565 82 518 L 96 514 Q 110 558 128 598 Z" fill="url(#branch-body)" />
+
+      <!-- Small Lower-Left Leaf -->
+      <g id="leaf-small-left">
+        <path d="M 94 526 C 62 536, 30 512, 26 474 C 52 454, 88 468, 102 516 Z" fill="url(#leaf-left-shade)" />
+        <path d="M 94 526 C 66 504, 46 488, 26 474 C 52 454, 88 468, 102 516 Z" fill="url(#leaf-left-lit)" />
+        <path d="M 96 522 Q 62 496 29 475" fill="none" stroke="#d4fa6e" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+      </g>
+
+      <!-- Large Upper-Left Leaf -->
+      <g id="leaf-large-left">
+        <!-- Stem -->
+        <path d="M 92 524 Q 108 495 116 462" fill="none" stroke="#6abf24" stroke-width="9" stroke-linecap="round" />
+        <!-- Right Shaded Blade Half -->
+        <path d="M 114 470 C 42 425, 42 325, 158 260 C 174 335, 168 425, 114 470 Z" fill="url(#leaf-left-shade)" />
+        <!-- Left Lit Blade Half -->
+        <path d="M 114 470 C 42 425, 42 325, 158 260 C 132 332, 116 402, 114 470 Z" fill="url(#leaf-left-lit)" />
+        <!-- Midrib & Lateral Veins -->
+        <path d="M 114 470 C 118 398, 134 332, 157 262" fill="none" stroke="#dcfb7e" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 122 418 Q 88 395 72 365" fill="none" stroke="#c8f564" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+        <path d="M 129 372 Q 98 348 88 320" fill="none" stroke="#c8f564" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+        <path d="M 138 328 Q 116 310 110 292" fill="none" stroke="#c8f564" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        <path d="M 124 402 Q 146 385 156 360" fill="none" stroke="#74cc2b" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+        <path d="M 133 355 Q 152 340 160 318" fill="none" stroke="#74cc2b" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      </g>
+    </g>
+
+    <!-- ==================== DORSAL CREST SPINES (BACK SPINES) ==================== -->
+    <g id="dorsal-spines">
+      <ellipse cx="352" cy="212" rx="24" ry="17" transform="rotate(-18 352 212)" fill="url(#spine-grad)" />
+      <ellipse cx="308" cy="228" rx="22" ry="16" transform="rotate(-26 308 228)" fill="url(#spine-grad)" />
+      <ellipse cx="268" cy="252" rx="20" ry="15" transform="rotate(-34 268 252)" fill="url(#spine-grad)" />
+      <ellipse cx="232" cy="282" rx="18" ry="14" transform="rotate(-42 232 282)" fill="url(#spine-grad)" />
+      <ellipse cx="200" cy="318" rx="17" ry="13" transform="rotate(-50 200 318)" fill="url(#spine-grad)" />
+      <ellipse cx="174" cy="356" rx="16" ry="12" transform="rotate(-56 174 356)" fill="url(#spine-grad)" />
+      <ellipse cx="152" cy="396" rx="15" ry="11" transform="rotate(-64 152 396)" fill="url(#spine-grad)" />
+      <ellipse cx="134" cy="438" rx="14" ry="10" transform="rotate(-70 134 438)" fill="url(#spine-grad)" />
+      <ellipse cx="122" cy="480" rx="13" ry="10" transform="rotate(-76 122 480)" fill="url(#spine-grad)" />
+      <ellipse cx="113" cy="522" rx="12" ry="9" transform="rotate(-82 113 522)" fill="url(#spine-grad)" />
+      <ellipse cx="109" cy="562" rx="11" ry="8" transform="rotate(-86 109 562)" fill="url(#spine-grad)" />
+    </g>
+
+    <!-- ==================== FAR-SIDE FRONT LEFT LEG ==================== -->
+    <g id="far-front-leg" filter="url(#soft-shadow)">
+      <path d="M 492 455 C 525 462, 562 498, 578 558 L 512 566 C 504 522, 485 495, 468 475 Z" fill="url(#limb-turq)" />
+      <!-- Cobalt Stripe Bands -->
+      <path d="M 505 478 C 528 475, 548 486, 558 505 C 538 510, 515 504, 494 496 Z" fill="url(#cobalt-stripe)" />
+      <path d="M 512 524 C 535 520, 556 528, 570 544 C 548 550, 525 546, 508 538 Z" fill="url(#cobalt-stripe)" />
+      <path d="M 492 455 C 525 462, 562 498, 578 558 L 512 566 C 504 522, 485 495, 468 475 Z" fill="url(#fine-scales)" />
+    </g>
+
+    <!-- ==================== CHAMELEON TORSO & BELLY ==================== -->
+    <g id="chameleon-torso" filter="url(#soft-shadow)">
+      <!-- Creamy Mint Chest & Underbelly -->
+      <path d="M 405 405 C 465 415, 515 445, 520 478 C 490 520, 425 545, 345 548 C 315 510, 355 435, 405 405 Z" fill="url(#belly-mint)" />
+      <path d="M 405 405 C 465 415, 515 445, 520 478 C 490 520, 425 545, 345 548 C 315 510, 355 435, 405 405 Z" fill="url(#fine-scales)" opacity="0.65" />
+
+      <!-- Main Turquoise Torso Shape -->
+      <path id="torso-shape" d="M 378 212 C 265 225, 148 345, 118 525 C 112 562, 114 595, 122 618 L 210 605 C 255 560, 345 518, 445 452 C 435 355, 412 260, 378 212 Z" fill="url(#body-turq)" />
+
+      <!-- Cobalt Blue Saddle Bands & Dorsal Spots -->
+      <g fill="url(#cobalt-stripe)" opacity="0.92">
+        <!-- Band 1 (Upper Shoulder) -->
+        <path d="M 332 222 C 355 245, 368 282, 355 316 C 330 322, 308 295, 296 242 C 308 232, 320 225, 332 222 Z" />
+        <!-- Band 2 (Mid-Upper Back) -->
+        <path d="M 262 256 C 292 288, 305 328, 286 364 C 258 368, 234 335, 224 288 C 236 275, 248 265, 262 256 Z" />
+        <!-- Band 3 (Mid Back) -->
+        <path d="M 198 318 C 232 348, 246 392, 226 422 C 198 424, 174 395, 168 356 C 178 342, 188 330, 198 318 Z" />
+        <!-- Band 4 (Lower Back) -->
+        <path d="M 150 398 C 184 422, 198 456, 184 484 C 158 486, 138 462, 134 432 C 140 420, 145 408, 150 398 Z" />
+        <!-- Band 5 (Pelvis/Tail Base) -->
+        <path d="M 122 478 C 155 492, 168 518, 160 542 C 138 545, 120 528, 115 506 Z" />
+        <!-- Flank Blue Spots -->
+        <ellipse cx="348" cy="360" rx="18" ry="13" transform="rotate(-20 348 360)" />
+        <ellipse cx="288" cy="402" rx="16" ry="11" transform="rotate(-25 288 402)" />
+        <ellipse cx="222" cy="456" rx="14" ry="10" transform="rotate(-15 222 456)" />
+      </g>
+
+      <!-- Vibrant Yellow-Lime Flank Spots -->
+      <g fill="url(#yellow-spot)">
+        <ellipse cx="285" cy="358" rx="22" ry="15" transform="rotate(-28 285 358)" />
+        <ellipse cx="322" cy="336" rx="12" ry="9" transform="rotate(-22 322 336)" />
+        <ellipse cx="242" cy="382" rx="14" ry="10" transform="rotate(-32 242 382)" />
+        <ellipse cx="256" cy="416" rx="16" ry="11" transform="rotate(-25 256 416)" />
+        <ellipse cx="212" cy="415" rx="12" ry="8.5" transform="rotate(-35 212 415)" />
+        <ellipse cx="195" cy="442" rx="10" ry="7.5" transform="rotate(-30 195 442)" />
+        <circle cx="312" cy="378" r="7.5" />
+        <circle cx="226" cy="352" r="6.5" />
+        <circle cx="176" cy="412" r="6" />
+      </g>
+
+      <!-- Tactile Scale Texture Overlay on Torso -->
+      <path d="M 378 212 C 265 225, 148 345, 118 525 C 112 562, 114 595, 122 618 L 210 605 C 255 560, 345 518, 445 452 C 435 355, 412 260, 378 212 Z" fill="url(#pebble-scales)" />
+    </g>
+
+    <!-- ==================== HIND LEG (UPPER THIGH/CALF) ==================== -->
+    <g id="hind-leg" filter="url(#soft-shadow)">
+      <!-- Hind Leg Base -->
+      <path d="M 218 456 C 172 472, 152 538, 178 605 C 202 645, 255 628, 298 595 C 312 542, 272 442, 218 456 Z" fill="url(#limb-turq)" />
+      <!-- Blue Stripes on Hind Leg -->
+      <path d="M 184 482 C 218 475, 258 485, 282 508 C 268 526, 225 516, 172 508 C 175 498, 179 490, 184 482 Z" fill="url(#cobalt-stripe)" />
+      <path d="M 166 535 C 205 526, 252 536, 288 558 C 276 578, 228 568, 168 562 C 166 552, 165 544, 166 535 Z" fill="url(#cobalt-stripe)" />
+      <path d="M 176 586 C 212 578, 252 582, 278 598 C 262 615, 218 612, 184 606 Z" fill="url(#cobalt-stripe)" />
+      <!-- Scale Texture -->
+      <path d="M 218 456 C 172 472, 152 538, 178 605 C 202 645, 255 628, 298 595 C 312 542, 272 442, 218 456 Z" fill="url(#pebble-scales)" />
+    </g>
+
+    <!-- ==================== MAIN WOODEN BRANCH ==================== -->
+    <g id="wooden-branch" filter="url(#soft-shadow)">
+      <!-- Main Branch Shape -->
+      <path d="M 32 676 C 145 590, 315 552, 472 565 C 565 574, 628 606, 696 636 L 692 658 C 618 658, 548 640, 456 626 C 312 605, 165 668, 32 798 Z" fill="url(#branch-body)" />
+
+      <!-- Underside Deep Shadow & Bark Contours -->
+      <path d="M 32 742 C 165 636, 312 586, 464 605 C 554 618, 622 644, 692 658 C 618 658, 548 640, 456 626 C 312 605, 165 668, 32 798 Z" fill="url(#branch-bark-dark)" opacity="0.85" />
+
+      <!-- Wood Grain Highlights & Grooves -->
+      <path d="M 42 692 C 160 606, 315 566, 468 578 C 548 585, 615 612, 678 638" fill="none" stroke="#f5be78" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+      <path d="M 38 718 C 165 624, 318 580, 465 594 C 545 602, 610 626, 668 646" fill="none" stroke="#522506" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+      <path d="M 55 752 C 175 655, 295 606, 435 614" fill="none" stroke="#361603" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+      <path d="M 455 582 C 525 590, 588 614, 650 640" fill="none" stroke="#f7c98b" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+
+      <!-- Cast Shadows from Feet & Tail on Branch -->
+      <ellipse cx="295" cy="605" rx="52" ry="18" fill="#1f0c01" opacity="0.55" filter="url(#subtle-blur)" />
+      <ellipse cx="428" cy="598" rx="48" ry="16" fill="#1f0c01" opacity="0.55" filter="url(#subtle-blur)" />
+      <ellipse cx="548" cy="612" rx="45" ry="15" fill="#1f0c01" opacity="0.5" filter="url(#subtle-blur)" />
+      <path d="M 192 622 C 218 608, 250 604, 275 615 C 255 636, 220 652, 188 666 Z" fill="#1a0900" opacity="0.7" filter="url(#subtle-blur)" />
+    </g>
+
+    <!-- ==================== RIGHT LEAF CLUSTER ==================== -->
+    <g id="right-foliage" filter="url(#soft-shadow)">
+      <!-- Connecting Twigs -->
+      <path d="M 608 616 Q 630 595 642 572" fill="none" stroke="#85521d" stroke-width="8" stroke-linecap="round" />
+      <path d="M 615 642 Q 602 666 588 682" fill="none" stroke="#754414" stroke-width="7.5" stroke-linecap="round" />
+      <path d="M 642 648 Q 652 672 658 692" fill="none" stroke="#6b3c10" stroke-width="6.5" stroke-linecap="round" />
+
+      <!-- 1. Top-Right Small Leaf -->
+      <g id="leaf-tr-small">
+        <path d="M 630 602 C 618 562, 655 524, 718 532 C 708 578, 672 612, 630 602 Z" fill="url(#leaf-right-main-bot)" />
+        <path d="M 630 602 C 618 562, 655 524, 718 532 C 682 558, 655 582, 630 602 Z" fill="url(#leaf-right-main-top)" />
+        <path d="M 632 600 Q 672 564 714 534" fill="none" stroke="#e4ff7a" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+      </g>
+
+      <!-- 2. Bottom-Left Drooping Leaf -->
+      <g id="leaf-bl-droop">
+        <path d="M 604 662 C 552 662, 506 710, 504 776 C 562 764, 616 718, 604 662 Z" fill="url(#leaf-right-main-bot)" />
+        <path d="M 604 662 C 552 662, 506 710, 504 776 C 546 728, 578 692, 604 662 Z" fill="url(#leaf-right-main-top)" />
+        <path d="M 602 664 Q 552 715 507 772" fill="none" stroke="#dcff70" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+        <path d="M 568 702 Q 542 698 526 708" fill="none" stroke="#c8f759" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        <path d="M 562 710 Q 572 730 562 748" fill="none" stroke="#7fd42b" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      </g>
+
+      <!-- 3. Bottom-Right Small Drooping Leaf -->
+      <g id="leaf-br-droop">
+        <path d="M 652 676 C 626 712, 636 762, 682 802 C 708 756, 696 702, 652 676 Z" fill="url(#leaf-left-shade)" />
+        <path d="M 652 676 C 668 718, 676 758, 682 802 C 708 756, 696 702, 652 676 Z" fill="url(#leaf-left-lit)" opacity="0.85" />
+        <path d="M 653 679 Q 672 738 681 798" fill="none" stroke="#bef556" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+      </g>
+
+      <!-- 4. Large Main Right Leaf -->
+      <g id="leaf-right-large">
+        <!-- Lower Shaded Half -->
+        <path d="M 668 638 C 708 566, 818 558, 892 732 C 788 718, 706 692, 668 638 Z" fill="url(#leaf-right-main-bot)" />
+        <!-- Upper Lit Half -->
+        <path d="M 668 638 C 708 566, 818 558, 892 732 C 824 662, 748 638, 668 638 Z" fill="url(#leaf-right-main-top)" />
+        <!-- Specular Sheen on Upper Swell -->
+        <ellipse cx="775" cy="612" rx="52" ry="20" transform="rotate(14 775 612)" fill="#f4ff9e" opacity="0.35" filter="url(#subtle-blur)" />
+        <!-- Main Vein & Side Veins -->
+        <path d="M 668 638 C 748 638, 822 664, 889 729" fill="none" stroke="#e8ff85" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M 730 642 Q 752 612 785 604" fill="none" stroke="#dcff73" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+        <path d="M 782 654 Q 806 632 834 630" fill="none" stroke="#dcff73" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+        <path d="M 738 645 Q 756 675 786 688" fill="none" stroke="#8ce034" stroke-width="2.3" stroke-linecap="round" opacity="0.7" />
+        <path d="M 795 660 Q 812 688 838 702" fill="none" stroke="#8ce034" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+      </g>
+    </g>
+
+    <!-- ==================== COILED PREHENSILE TAIL ==================== -->
+    <g id="coiled-tail" filter="url(#soft-shadow)">
+      <!-- Tail Outer & Inner Spiral Clip -->
+      <clipPath id="tail-spiral-clip">
+        <path d="M 118 545
+                 C 104 635, 108 748, 146 828
+                 C 188 914, 288 948, 376 912
+                 C 456 878, 488 782, 456 702
+                 C 426 628, 336 602, 266 634
+                 C 202 664, 184 744, 218 804
+                 C 248 856, 318 872, 368 842
+                 C 412 815, 422 752, 392 714
+                 C 365 680, 312 678, 284 706
+                 C 258 732, 262 778, 292 798
+                 C 318 815, 355 806, 368 782
+                 C 378 760, 366 734, 342 730
+                 C 320 726, 304 744, 310 764
+                 C 315 778, 332 782, 342 772
+                 C 348 764, 344 752, 334 750
+                 C 325 748, 322 758, 328 762
+                 C 312 755, 318 736, 336 738
+                 C 356 740, 366 760, 356 778
+                 C 344 798, 315 802, 296 786
+                 C 272 768, 272 732, 296 712
+                 C 320 692, 362 695, 382 722
+                 C 405 752, 396 802, 358 825
+                 C 315 850, 258 836, 234 790
+                 C 206 738, 224 676, 278 652
+                 C 336 626, 408 648, 434 710
+                 C 460 772, 432 852, 362 882
+                 C 288 912, 208 880, 176 804
+                 C 146 732, 162 645, 212 582 Z" />
+      </clipPath>
+
+      <!-- Base Turquoise Spiral Fill -->
+      <path d="M 118 545
+               C 104 635, 108 748, 146 828
+               C 188 914, 288 948, 376 912
+               C 456 878, 488 782, 456 702
+               C 426 628, 336 602, 266 634
+               C 202 664, 184 744, 218 804
+               C 248 856, 318 872, 368 842
+               C 412 815, 422 752, 392 714
+               C 365 680, 312 678, 284 706
+               C 258 732, 262 778, 292 798
+               C 318 815, 355 806, 368 782
+               C 378 760, 366 734, 342 730
+               C 320 726, 304 744, 310 764
+               C 315 778, 332 782, 342 772
+               C 348 764, 344 752, 334 750
+               C 325 748, 322 758, 328 762
+               C 312 755, 318 736, 336 738
+               C 356 740, 366 760, 356 778
+               C 344 798, 315 802, 296 786
+               C 272 768, 272 732, 296 712
+               C 320 692, 362 695, 382 722
+               C 405 752, 396 802, 358 825
+               C 315 850, 258 836, 234 790
+                 C 206 738, 224 676, 278 652
+                 C 336 626, 408 648, 434 710
+                 C 460 772, 432 852, 362 882
+                 C 288 912, 208 880, 176 804
+                 C 146 732, 162 645, 212 582 Z" fill="url(#body-turq)" />
+
+      <!-- Alternating Cobalt Blue Bands Clipped to Tail Spiral -->
+      <g clip-path="url(#tail-spiral-clip)" fill="url(#cobalt-stripe)">
+        <!-- Outer Loop Stripes -->
+        <path d="M 102 558 C 142 565, 178 578, 205 595 L 192 626 C 162 608, 130 598, 98 594 Z" />
+        <path d="M 96 632 C 135 636, 168 646, 192 658 L 182 692 C 155 678, 125 670, 95 668 Z" />
+        <path d="M 98 706 C 132 706, 162 710, 184 718 L 182 752 C 156 746, 128 742, 102 744 Z" />
+        <path d="M 110 778 C 142 770, 168 768, 190 770 L 198 802 C 174 804, 148 808, 122 818 Z" />
+        <path d="M 142 848 C 168 830, 192 818, 212 812 L 232 838 C 212 848, 190 864, 168 882 Z" />
+        <path d="M 202 906 C 220 878, 238 858, 254 844 L 284 862 C 268 880, 254 904, 240 928 Z" />
+        <path d="M 282 938 C 288 904, 296 878, 306 858 L 340 860 C 334 884, 330 912, 326 940 Z" />
+        <path d="M 368 925 C 358 892, 352 866, 350 844 L 380 830 C 388 852, 400 878, 412 904 Z" />
+        <path d="M 442 868 C 416 846, 398 828, 386 812 L 404 784 C 422 800, 444 816, 468 832 Z" />
+        <path d="M 478 784 C 446 778, 422 770, 402 762 L 404 730 C 428 734, 456 738, 484 740 Z" />
+        <path d="M 465 696 C 436 708, 412 714, 392 718 L 378 690 C 398 680, 422 668, 445 654 Z" />
+        <path d="M 404 630 C 388 656, 372 674, 358 688 L 332 674 C 344 654, 356 632, 366 608 Z" />
+        <path d="M 318 612 C 322 642, 320 665, 318 684 L 290 688 C 286 666, 282 642, 276 618 Z" />
+        <!-- Inner Loop Stripes -->
+        <path d="M 235 648 C 258 668, 272 686, 284 702 L 266 724 C 250 708, 232 692, 208 676 Z" />
+        <path d="M 196 722 C 224 726, 246 732, 265 740 L 264 768 C 242 764, 218 762, 194 760 Z" />
+        <path d="M 218 806 C 242 790, 262 782, 280 776 L 296 798 C 278 808, 260 822, 242 838 Z" />
+        <path d="M 288 856 C 296 828, 306 810, 316 795 L 342 800 C 336 818, 330 840, 326 862 Z" />
+        <path d="M 372 842 C 358 818, 352 798, 348 782 L 368 766 C 378 782, 392 800, 405 818 Z" />
+        <path d="M 412 764 C 388 760, 372 754, 358 748 L 358 724 C 376 726, 396 728, 414 730 Z" />
+        <path d="M 374 694 C 358 712, 345 724, 334 734 L 315 724 C 324 710, 334 695, 344 678 Z" />
+      </g>
+
+      <!-- Scale Pattern Overlay on Tail -->
+      <path d="M 118 545
+               C 104 635, 108 748, 146 828
+               C 188 914, 288 948, 376 912
+               C 456 878, 488 782, 456 702
+               C 426 628, 336 602, 266 634
+               C 202 664, 184 744, 218 804
+               C 248 856, 318 872, 368 842
+               C 412 815, 422 752, 392 714
+               C 365 680, 312 678, 284 706
+               C 258 732, 262 778, 292 798
+               C 318 815, 355 806, 368 782
+               C 378 760, 366 734, 342 730
+               C 320 726, 304 744, 310 764
+               C 315 778, 332 782, 342 772
+               C 348 764, 344 752, 334 750
+               C 325 748, 322 758, 328 762
+               C 312 755, 318 736, 336 738
+               C 356 740, 366 760, 356 778
+               C 344 798, 315 802, 296 786
+               C 272 768, 272 732, 296 712
+               C 320 692, 362 695, 382 722
+               C 405 752, 396 802, 358 825
+               C 315 850, 258 836, 234 790
+                 C 206 738, 224 676, 278 652
+                 C 336 626, 408 648, 434 710
+                 C 460 772, 432 852, 362 882
+                 C 288 912, 208 880, 176 804
+                 C 146 732, 162 645, 212 582 Z" fill="url(#pebble-scales)" />
+
+      <!-- 3D Cylindrical Rim Highlight & Inner Coil Definition -->
+      <path d="M 152 580
+               C 134 665, 140 755, 174 824
+               C 210 896, 292 922, 368 892
+               C 435 864, 464 782, 436 712
+               C 410 648, 334 624, 274 652
+               C 218 678, 202 744, 232 794
+               C 258 838, 318 852, 360 826
+               C 396 804, 404 752, 380 720
+               C 356 690, 314 690, 290 714
+               C 268 736, 272 772, 296 788
+               C 318 802, 348 796, 358 776
+               C 368 758, 358 738, 338 735
+               C 322 732, 312 746, 318 760"
+            fill="none" stroke="#99fff2" stroke-width="5" stroke-linecap="round" opacity="0.38" filter="url(#subtle-blur)" />
+
+      <!-- Crisp Dark Crevice Line Inside Tail Spiral -->
+      <path d="M 212 652
+               C 188 708, 192 772, 228 815
+               C 262 856, 324 868, 370 840
+               C 412 814, 420 752, 390 714
+               C 364 680, 312 678, 284 706
+               C 258 732, 262 778, 292 798
+               C 318 815, 355 806, 368 782
+               C 378 760, 366 734, 342 730
+               C 320 726, 304 744, 310 764
+               C 316 778, 334 780, 342 770"
+            fill="none" stroke="#03224a" stroke-width="6" stroke-linecap="round" opacity="0.78" />
+    </g>
+
+    <!-- ==================== GRIPPING FEET & FRONT RIGHT ARM ==================== -->
+    <!-- 1. Hind Left Foot Toes (On Branch) -->
+    <g id="hind-foot" filter="url(#soft-shadow)">
+      <ellipse cx="268" cy="614" rx="22" ry="32" transform="rotate(-12 268 614)" fill="url(#toe-grad)" />
+      <ellipse cx="300" cy="606" rx="22" ry="34" transform="rotate(-18 300 606)" fill="url(#toe-grad)" />
+      <ellipse cx="328" cy="594" rx="19" ry="29" transform="rotate(-24 328 594)" fill="url(#toe-grad)" />
+      <ellipse cx="298" cy="605" rx="46" ry="34" fill="url(#fine-scales)" opacity="0.7" />
+    </g>
+
+    <!-- 2. Far-Side Front Left Foot Toes (Rightmost on Branch) -->
+    <g id="front-left-foot" filter="url(#soft-shadow)">
+      <ellipse cx="520" cy="596" rx="20" ry="32" transform="rotate(-8 520 596)" fill="url(#toe-grad)" />
+      <ellipse cx="552" cy="598" rx="20" ry="33" transform="rotate(-14 552 598)" fill="url(#toe-grad)" />
+      <ellipse cx="580" cy="594" rx="18" ry="29" transform="rotate(-20 580 594)" fill="url(#toe-grad)" />
+      <ellipse cx="550" cy="595" rx="44" ry="32" fill="url(#fine-scales)" opacity="0.7" />
+    </g>
+
+    <!-- 3. Foreground Front Right Arm & Hand -->
+    <g id="front-right-arm" filter="url(#soft-shadow)">
+      <!-- Bent Arm Shape -->
+      <path d="M 358 398
+               C 312 415, 282 465, 294 508
+               C 305 548, 355 578, 398 594
+               L 452 558
+               C 418 522, 382 496, 374 475
+               C 392 452, 405 426, 396 404 Z" fill="url(#limb-turq)" />
+
+      <!-- Cobalt Blue Arm Stripes -->
+      <path d="M 314 432 C 342 436, 368 450, 382 466 L 368 485 C 348 472, 322 460, 298 456 Z" fill="url(#cobalt-stripe)" />
+      <path d="M 294 494 C 325 488, 356 496, 384 510 L 404 530 C 370 524, 332 522, 304 526 Z" fill="url(#cobalt-stripe)" />
+
+      <!-- Arm Scale Texture -->
+      <path d="M 358 398
+               C 312 415, 282 465, 294 508
+               C 305 548, 355 578, 398 594
+               L 452 558
+               C 418 522, 382 496, 374 475
+               C 392 452, 405 426, 396 404 Z" fill="url(#fine-scales)" />
+
+      <!-- 3 Plump Gripping Toes -->
+      <ellipse cx="400" cy="596" rx="21" ry="33" transform="rotate(-10 400 596)" fill="url(#toe-grad)" />
+      <ellipse cx="432" cy="592" rx="21" ry="34" transform="rotate(-18 432 592)" fill="url(#toe-grad)" />
+      <ellipse cx="460" cy="582" rx="19" ry="30" transform="rotate(-25 460 582)" fill="url(#toe-grad)" />
+      <ellipse cx="430" cy="590" rx="45" ry="34" fill="url(#fine-scales)" opacity="0.75" />
+    </g>
+
+    <!-- ==================== CHAMELEON HEAD, EYE & MOUTH ==================== -->
+    <g id="chameleon-head" filter="url(#soft-shadow)">
+      <!-- Far-Side Right Eye Bulge (Peeking on Snout Profile) -->
+      <g id="far-eye">
+        <ellipse cx="688" cy="245" rx="36" ry="38" transform="rotate(-15 688 245)" fill="url(#cobalt-stripe)" />
+        <ellipse cx="702" cy="248" rx="22" ry="28" transform="rotate(-12 702 248)" fill="#06142e" />
+        <ellipse cx="706" cy="236" rx="5" ry="7" transform="rotate(-15 706 236)" fill="#ffffff" opacity="0.85" />
+      </g>
+
+      <!-- Open Mouth Cavity (Dark Crimson Interior) -->
+      <path d="M 455 328
+               C 535 335, 635 332, 706 306
+               C 694 352, 668 386, 625 402
+               C 555 415, 485 382, 455 328 Z" fill="url(#mouth-cavity)" />
+
+      <!-- Inner Upper Palate Shadow -->
+      <path d="M 465 330 C 540 336, 635 332, 704 308 C 698 326, 675 344, 635 352 C 565 360, 502 348, 465 330 Z" fill="#2e030d" opacity="0.75" />
+
+      <!-- Lower Jaw & Creamy-Mint Chin -->
+      <path d="M 382 308
+               C 412 315, 442 324, 465 332
+               C 515 368, 595 398, 676 382
+               C 655 422, 588 446, 512 438
+               C 435 430, 385 385, 382 308 Z" fill="url(#chin-mint)" />
+      <path d="M 382 308
+               C 412 315, 442 324, 465 332
+               C 515 368, 595 398, 676 382
+               C 655 422, 588 446, 512 438
+               C 435 430, 385 385, 382 308 Z" fill="url(#fine-scales)" opacity="0.75" />
+
+      <!-- Main Head & Casque Helmet Shape -->
+      <path d="M 372 225
+               C 374 178, 376 135, 392 108
+               C 408 86, 456 96, 498 126
+               C 526 146, 548 164, 578 168
+               C 618 172, 652 178, 672 206
+               C 696 238, 732 268, 736 300
+               C 738 320, 712 326, 678 334
+               C 608 350, 526 352, 455 328
+               C 432 342, 398 338, 382 312
+               C 366 286, 368 252, 372 225 Z" fill="url(#head-turq)" />
+
+      <!-- Cobalt Blue Patches on Crown & Nose Bridge -->
+      <g fill="url(#cobalt-stripe)" opacity="0.9">
+        <!-- Casque Crown Patch -->
+        <path d="M 412 98 C 446 98, 488 118, 526 150 C 508 172, 476 184, 442 178 C 422 152, 412 124, 412 98 Z" />
+        <!-- Forehead & Snout Bridge Patch -->
+        <path d="M 558 166 C 596 168, 636 175, 662 198 C 648 222, 616 232, 582 224 C 566 206, 558 185, 558 166 Z" />
+        <!-- Cheek Blue Accents -->
+        <ellipse cx="402" cy="252" rx="14" ry="18" transform="rotate(12 402 252)" opacity="0.7" />
+      </g>
+
+      <!-- Prominent 3D Casque & Brow Ridge Pebble Scales -->
+      <g fill="#6efffa" opacity="0.45">
+        <circle cx="395" cy="122" r="9" />
+        <circle cx="408" cy="106" r="10" />
+        <circle cx="428" cy="104" r="11" />
+        <circle cx="450" cy="112" r="10" />
+        <circle cx="472" cy="122" r="10" />
+        <circle cx="492" cy="135" r="9" />
+        <circle cx="390" cy="144" r="9.5" />
+        <circle cx="388" cy="166" r="9" />
+        <circle cx="386" cy="188" r="8.5" />
+        <circle cx="618" cy="182" r="9" />
+        <circle cx="640" cy="188" r="9.5" />
+        <circle cx="658" cy="202" r="8.5" />
+        <circle cx="695" cy="285" r="7.5" />
+        <circle cx="712" cy="296" r="7" />
+        <circle cx="426" cy="316" r="8" />
+        <circle cx="408" cy="306" r="8.5" />
+      </g>
+
+      <!-- Fine Scale Pattern Overlay Across Head -->
+      <path d="M 372 225
+               C 374 178, 376 135, 392 108
+               C 408 86, 456 96, 498 126
+               C 526 146, 548 164, 578 168
+               C 618 172, 652 178, 672 206
+               C 696 238, 732 268, 736 300
+               C 738 320, 712 326, 678 334
+               C 608 350, 526 352, 455 328
+               C 432 342, 398 338, 382 312
+               C 366 286, 368 252, 372 225 Z" fill="url(#fine-scales)" />
+
+      <!-- Nostril -->
+      <ellipse cx="674" cy="282" rx="7.5" ry="5.5" transform="rotate(20 674 282)" fill="#043f5c" />
+      <path d="M 668 285 Q 674 290 681 286" fill="none" stroke="#75fff8" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+      <!-- Smile Corner Crease -->
+      <path d="M 442 318 Q 456 332 472 332" fill="none" stroke="#04476e" stroke-width="4.5" stroke-linecap="round" />
+
+      <!-- ==================== LARGE FOREGROUND EYE ==================== -->
+      <g id="main-eye">
+        <!-- Outer Orbital Crease Shadow -->
+        <ellipse cx="534" cy="268" rx="98" ry="93" transform="rotate(-8 534 268)" fill="#044269" opacity="0.65" />
+
+        <!-- Puffy Scaled Eyelid Turret Ring -->
+        <ellipse cx="534" cy="266" rx="94" ry="89" transform="rotate(-8 534 266)" fill="url(#eyelid-ring)" />
+        <ellipse cx="534" cy="266" rx="94" ry="89" transform="rotate(-8 534 266)" fill="url(#fine-scales)" />
+        <ellipse cx="534" cy="266" rx="84" ry="79" transform="rotate(-8 534 266)" fill="none" stroke="#6bfffa" stroke-width="3" opacity="0.45" />
+
+        <!-- Eyeball Aperture Clip -->
+        <clipPath id="eyeball-clip">
+          <ellipse cx="538" cy="268" rx="74" ry="70" transform="rotate(-6 538 268)" />
+        </clipPath>
+
+        <g clip-path="url(#eyeball-clip)">
+          <!-- 3D White Sclera -->
+          <ellipse cx="538" cy="268" rx="74" ry="70" fill="url(#sclera-grad)" />
+
+          <!-- Vivid Green Iris -->
+          <ellipse cx="556" cy="268" rx="55" ry="63" transform="rotate(-4 556 268)" fill="url(#iris-grad)" />
+
+          <!-- Subtle Radial Iris Fibers -->
+          <g stroke="#b8ff47" stroke-width="1.5" opacity="0.35">
+            <line x1="556" y1="268" x2="505" y2="235" />
+            <line x1="556" y1="268" x2="500" y2="255" />
+            <line x1="556" y1="268" x2="500" y2="275" />
+            <line x1="556" y1="268" x2="506" y2="295" />
+            <line x1="556" y1="268" x2="520" y2="315" />
+            <line x1="556" y1="268" x2="540" y2="326" />
+            <line x1="556" y1="268" x2="565" y2="328" />
+            <line x1="556" y1="268" x2="522" y2="215" />
+          </g>
+
+          <!-- Deep Glossy Black Pupil -->
+          <ellipse cx="566" cy="265" rx="39" ry="46" transform="rotate(-4 566 265)" fill="#040812" />
+
+          <!-- Primary Crisp White Specular Highlight -->
+          <ellipse cx="535" cy="229" rx="14.5" ry="11" transform="rotate(-28 535 229)" fill="#ffffff" />
+
+          <!-- Secondary Lower-Right Glint -->
+          <ellipse cx="585" cy="296" rx="9" ry="5.5" transform="rotate(-20 585 296)" fill="#ffffff" opacity="0.45" />
+
+          <!-- Eyeball Rim Ambient Shadow -->
+          <ellipse cx="538" cy="268" rx="74" ry="70" fill="none" stroke="#031c30" stroke-width="8" opacity="0.55" />
+        </g>
+
+        <!-- Inner Eyelid Bevel Rim -->
+        <ellipse cx="538" cy="268" rx="74" ry="70" transform="rotate(-6 538 268)" fill="none" stroke="#053959" stroke-width="3.5" />
+      </g>
+    </g>
+
+    <!-- ==================== FLOATING NOTE CARD & CURLED PINK TONGUE ==================== -->
+    <!-- 1. Floating Cream Message Card -->
+    <g id="message-card" filter="url(#card-shadow)" transform="rotate(-11 838 462)">
+      <!-- 3D Card Thickness Edge (Left & Bottom Bevel) -->
+      <rect x="742" y="392" width="194" height="142" rx="22" ry="22" fill="url(#card-edge)" />
+      <!-- Card Front Face -->
+      <rect x="748" y="386" width="192" height="140" rx="20" ry="20" fill="url(#card-face)" />
+      <!-- Top-Right Rim Highlight -->
+      <path d="M 768 388 L 920 388 A 18 18 0 0 1 938 406 L 938 506" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.75" />
+
+      <!-- Two Horizontal Placeholder Text Bars -->
+      <rect x="782" y="438" width="122" height="16" rx="8" ry="8" fill="url(#card-line)" />
+      <rect x="782" y="468" width="94" height="16" rx="8" ry="8" fill="url(#card-line)" />
+
+      <!-- Cast Shadow from Curled Tongue Tip on Top of Card -->
+      <ellipse cx="836" cy="396" rx="44" ry="18" fill="#8c583a" opacity="0.45" filter="url(#subtle-blur)" />
+    </g>
+
+    <!-- 2. Curled Pink Tongue -->
+    <g id="chameleon-tongue" filter="url(#soft-shadow)">
+      <!-- Tongue Base Inside Mouth -->
+      <ellipse cx="585" cy="368" rx="68" ry="26" transform="rotate(8 585 368)" fill="#d9385a" />
+      <ellipse cx="575" cy="362" rx="52" ry="16" transform="rotate(6 575 362)" fill="#ff8da6" opacity="0.65" filter="url(#subtle-blur)" />
+
+      <!-- Main Extending Tongue Body & Outer Arch -->
+      <path d="M 522 365
+               C 582 405, 655 412, 720 380
+               C 765 358, 792 325, 818 320
+               C 844 316, 862 338, 855 362
+               C 848 384, 818 392, 804 374
+               C 792 358, 806 336, 826 342
+               C 842 346, 842 368, 826 370
+               C 815 372, 814 356, 824 355
+               C 802 342, 782 368, 796 392
+               C 814 422, 868 422, 888 386
+               C 912 342, 886 282, 828 280
+               C 778 278, 742 326, 696 352
+               C 646 378, 585 376, 522 365 Z" fill="url(#tongue-main)" />
+
+      <!-- Tight Snail-Like Spiral Curl Over the Card Top -->
+      <path d="M 812 282
+               C 868 276, 906 322, 896 372
+               C 886 414, 838 430, 804 408
+               C 778 390, 776 352, 800 334
+               C 820 318, 850 326, 858 348
+               C 865 368, 848 388, 828 385
+               C 812 382, 805 364, 816 352
+               C 824 344, 838 348, 840 358
+               C 842 366, 832 372, 826 366"
+            fill="url(#tongue-curl)" />
+
+      <!-- Inner Spiral Crevice Definition Line -->
+      <path d="M 792 338
+               C 815 316, 852 324, 860 350
+               C 866 372, 848 392, 826 388
+               C 808 384, 802 364, 814 350
+               C 824 340, 840 346, 840 358
+               C 840 366, 830 370, 824 364"
+            fill="none" stroke="#7a0b27" stroke-width="4.5" stroke-linecap="round" opacity="0.75" />
+
+      <!-- Glossy Wet Highlight Along Tongue Arch & Curl -->
+      <path d="M 565 376
+               C 628 392, 685 378, 738 342
+               C 776 315, 804 292, 834 292
+               C 868 292, 888 324, 882 358
+               C 876 388, 845 406, 816 394
+               C 796 385, 792 360, 808 345
+               C 820 334, 840 338, 846 352"
+            fill="none" stroke="#ffdbe4" stroke-width="6.5" stroke-linecap="round" opacity="0.65" filter="url(#subtle-blur)" />
+    </g>
+
+    <!-- ==================== THREE YELLOW EXCITEMENT LINES ==================== -->
+    <g id="excitement-marks" filter="url(#yellow-glow)" stroke="url(#spark-yellow)" stroke-linecap="round" fill="none">
+      <!-- Top-Left Vertical-Diagonal Tick -->
+      <line x1="726" y1="142" x2="744" y2="96" stroke-width="17" />
+      <!-- Middle Diagonal Tick -->
+      <line x1="758" y1="164" x2="795" y2="142" stroke-width="16" />
+      <!-- Lower Horizontal Tick -->
+      <line x1="776" y1="198" x2="808" y2="195" stroke-width="13" />
+    </g>
+
+    <!-- Inner Squircle Rim Specular Highlight -->
+    <rect x="48" y="48" width="928" height="928" rx="205" ry="205" fill="none" stroke="url(#rim-grad)" stroke-width="4" opacity="0.45" />
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Swift Package Manager & Xcode
+.build/
+.swiftpm/
+Packages/
+DerivedData/
+build/
+xcuserdata/
+*.xcodeproj
+*.xcworkspace
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Built App Bundles
+*.app/
+Blurt.app/
+
+# Generated Root Icon Preview (copied from Sources/Resources/AppIcon.svg)
+/AppIcon.svg
+
+# Environment & Editor Files
+*.log
+.env
+.env.*
+.vscode/
+.idea/

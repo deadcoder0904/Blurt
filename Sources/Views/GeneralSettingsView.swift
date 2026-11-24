@@ -54,6 +54,10 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .listRowBackground(Palette.cardFill)
+        .background(Palette.contentFill)
+        .tint(Palette.brand)
         .frame(width: 640, height: 420)
         .onAppear { refreshStatus() }
         .onChange(of: selectedSubTab) { _, _ in refreshStatus() }
@@ -307,6 +311,10 @@ struct AdvancedSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .listRowBackground(Palette.cardFill)
+        .background(Palette.contentFill)
+        .tint(Palette.brand)
         .frame(width: 640, height: 500)
         .onAppear {
             customPrefixText = triggerPrefix

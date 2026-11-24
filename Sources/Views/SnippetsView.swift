@@ -41,46 +41,30 @@ struct SnippetsView: View {
     private var limit: Int { DefaultsCharacterLimit.current }
 
     var body: some View {
-        NavigationSplitView {
-            List(filtered, selection: $selection) { snippet in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(activePrefix + snippet.trigger)
-                        .font(.system(size: 13, weight: .medium).monospaced())
-                    Text(snippet.body.replacingOccurrences(of: "\n", with: " "))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-                .tag(snippet.id)
-            }
-            .searchable(text: $search, prompt: "Triggers and text")
-            .navigationSplitViewColumnWidth(min: 220, ideal: 260)
-            .toolbar {
-                ToolbarItem {
-                    Button {
-                        beginNew()
-                    } label: {
-                        Label("New Snippet", systemImage: "plus")
-                    }
-                }
-                ToolbarItem {
-                    Button {
-                        pendingDelete = true
-                    } label: {
-                        Label("Delete Snippet", systemImage: "minus")
-                    }
-                    .disabled(selection == nil)
+        HStack(spacing: 0) {
+            sidebar
+                .frame(width: 260)
+                .background(Palette.cardFill)
+
+            Rectangle()
+                .fill(Palette.stroke)
+                .frame(width: 1)
+
+            Group {
+                if selection != nil || isNew {
+                    editor
+                } else {
+                    emptyState
                 }
             }
-        } detail: {
-            if selection != nil || isNew {
-                editor
-            } else {
-                ContentUnavailableView("No Snippet Selected", systemImage: "text.cursor", description: Text("Create a snippet or select one from the list."))
-            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Palette.contentFill)
         }
+        .tint(Palette.brand)
         .onChange(of: selection) { _, newValue in
-            isNew = false
+            if newValue != nil {
+                isNew = false
+            }
             load(newValue)
         }
         .alert("Delete snippet?", isPresented: $pendingDelete) {
@@ -99,32 +83,168 @@ struct SnippetsView: View {
         }
     }
 
+    private var sidebar: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 6) {
+                HStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(Palette.secondaryInk)
+                    TextField("Triggers and text", text: $search)
+                        .foregroundStyle(Palette.ink)
+                    if !search.isEmpty {
+                        Button {
+                            search = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 11.5))
+                                .foregroundStyle(Palette.secondaryInk)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .dgTextFieldBox(height: 28)
+
+                sidebarIconButton(systemName: "plus", help: "New Snippet", disabled: false, action: beginNew)
+                sidebarIconButton(systemName: "minus", help: "Delete Snippet", disabled: selection == nil) {
+                    pendingDelete = true
+                }
+            }
+            .padding(10)
+
+            Rectangle()
+                .fill(Palette.stroke)
+                .frame(height: 1)
+
+            ScrollView {
+                LazyVStack(spacing: 2) {
+                    ForEach(filtered) { snippet in
+                        snippetRow(for: snippet)
+                    }
+                }
+                .padding(6)
+            }
+
+            Rectangle()
+                .fill(Palette.stroke)
+                .frame(height: 1)
+
+            HStack {
+                Text("\(filtered.count) snippet\(filtered.count == 1 ? "" : "s")")
+                    .font(.system(size: 11).monospacedDigit())
+                    .foregroundStyle(Palette.secondaryInk)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+        }
+    }
+
+    private func snippetRow(for snippet: Snippet) -> some View {
+        let isSelected = (selection == snippet.id)
+        let preview = snippet.body
+            .replacingOccurrences(of: "\n", with: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return Button {
+            selection = snippet.id
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 0) {
+                    Text(activePrefix)
+                        .foregroundStyle(isSelected ? Color.white.opacity(0.72) : Palette.secondaryInk)
+                    Text(snippet.trigger)
+                        .foregroundStyle(isSelected ? Color.white : Palette.ink)
+                }
+                .font(.system(size: 12.5, weight: .semibold).monospaced())
+                .lineLimit(1)
+
+                Text(preview)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(isSelected ? Color.white.opacity(0.84) : Palette.secondaryInk)
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(isSelected ? Palette.brand : Color.clear)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func sidebarIconButton(
+        systemName: String,
+        help: String,
+        disabled: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(disabled ? Palette.secondaryInk.opacity(0.45) : Palette.ink)
+                .frame(width: 28, height: 28)
+                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Palette.inputFill))
+                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Palette.strokeStrong, lineWidth: 0.75))
+                .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .help(help)
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "text.cursor")
+                .font(.system(size: 30, weight: .light))
+                .foregroundStyle(Palette.secondaryInk)
+            Text("No Snippet Selected")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Palette.ink)
+            Text("Create a snippet or select one from the list.")
+                .font(.system(size: 12.5))
+                .foregroundStyle(Palette.secondaryInk)
+            Button("New Snippet", action: beginNew)
+                .buttonStyle(DGProminentButtonStyle())
+                .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
     private var editor: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Text(activePrefix)
                     .font(.system(size: 13, weight: .semibold).monospaced())
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .frame(height: 24)
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Palette.insetFill))
+                    .foregroundStyle(Palette.secondaryInk)
+                    .padding(.horizontal, 9)
+                    .frame(height: 30)
+                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Palette.inputFill))
+                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Palette.strokeStrong, lineWidth: 0.75))
                 TextField("Trigger", text: $draftTrigger)
-                    .textFieldStyle(.roundedBorder)
+                    .font(.system(size: 13, weight: .medium).monospaced())
+                    .foregroundStyle(Palette.ink)
+                    .dgTextFieldBox(height: 30)
             }
             TextEditor(text: $draftBody)
                 .font(.body)
+                .foregroundStyle(Palette.ink)
                 .scrollContentBackground(.hidden)
-                .padding(6)
-                .background(Color(nsColor: .textBackgroundColor))
-                .clipShape(RoundedRectangle(cornerRadius: 6))
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(nsColor: .separatorColor)))
+                .padding(8)
+                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Palette.inputFill))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Palette.strokeStrong, lineWidth: 0.75))
             HStack {
                 Text(countLabel)
                     .font(.caption)
-                    .foregroundStyle(draftBody.count > limit && draftBody != existingBody ? .red : .secondary)
+                    .foregroundStyle(draftBody.count > limit && draftBody != existingBody ? Palette.distraction : Palette.secondaryInk)
                 Spacer()
                 Button("Cancel", action: cancel)
+                    .buttonStyle(DGSecondaryButtonStyle())
                 Button("Save", action: save)
+                    .buttonStyle(DGProminentButtonStyle())
                     .keyboardShortcut(.defaultAction)
                     .disabled(!canSave)
             }

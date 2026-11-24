@@ -7,11 +7,22 @@ enum CaretLocator {
 
     private static var preparedPID: pid_t = 0
     private static var anchorPoint: CGPoint?
+    private static var lastClickTime: CFAbsoluteTime = 0
     private static var charOffsetX: CGFloat = 0
     private static var lineOffsetY: CGFloat = 0
 
     static func recordClick(at point: CGPoint) {
         anchorPoint = point
+        lastClickTime = CFAbsoluteTimeGetCurrent()
+        charOffsetX = 0
+        lineOffsetY = 0
+    }
+
+    static func resetAnchor(preserveRecentClick: Bool = false) {
+        if preserveRecentClick && (CFAbsoluteTimeGetCurrent() - lastClickTime) < 0.6 {
+            return
+        }
+        anchorPoint = nil
         charOffsetX = 0
         lineOffsetY = 0
     }
@@ -20,18 +31,12 @@ enum CaretLocator {
         if flags.contains(.maskControl) {
             return
         }
-        if anchorPoint == nil {
-            anchorPoint = NSEvent.mouseLocation
-            charOffsetX = 0
-            lineOffsetY = 0
-        }
         if flags.contains(.maskCommand) {
             switch keyCode {
-            case 125:
-                lineOffsetY -= 800
-                charOffsetX = 0
-            case 126:
-                lineOffsetY += 800
+            case 13, 17, 35, 37, 40, 45:
+                resetAnchor()
+            case 125, 126:
+                lineOffsetY = 0
                 charOffsetX = 0
             case 123:
                 charOffsetX = 0
@@ -40,31 +45,32 @@ enum CaretLocator {
             }
             return
         }
+        guard anchorPoint != nil else { return }
         switch keyCode {
         case 51:
-            charOffsetX = max(-400, charOffsetX - 8)
+            charOffsetX = max(-120, charOffsetX - 8)
         case 36, 76:
-            lineOffsetY -= 20
+            lineOffsetY = max(-120, lineOffsetY - 20)
             charOffsetX = 0
         case 115:
             charOffsetX = 0
         case 116:
-            lineOffsetY += 300
+            lineOffsetY = min(120, lineOffsetY + 20)
         case 119:
-            lineOffsetY -= 600
+            charOffsetX = 0
         case 121:
-            lineOffsetY -= 300
+            lineOffsetY = max(-120, lineOffsetY - 20)
         case 123:
-            charOffsetX = max(-400, charOffsetX - 8)
+            charOffsetX = max(-120, charOffsetX - 8)
         case 124:
-            charOffsetX = min(800, charOffsetX + 8)
+            charOffsetX = min(240, charOffsetX + 8)
         case 126:
-            lineOffsetY += 20
+            lineOffsetY = min(120, lineOffsetY + 20)
         case 125:
-            lineOffsetY -= 20
+            lineOffsetY = max(-120, lineOffsetY - 20)
         default:
             if character != nil {
-                charOffsetX = min(800, charOffsetX + 8)
+                charOffsetX = min(240, charOffsetX + 8)
             }
         }
     }
@@ -116,9 +122,6 @@ enum CaretLocator {
             if let window {
                 if window.insetBy(dx: -16, dy: -16).contains(anchor) {
                     let clamped = clampPoint(rawPoint, in: window)
-                    anchorPoint = clamped
-                    charOffsetX = 0
-                    lineOffsetY = 0
                     return CGRect(x: clamped.x, y: clamped.y, width: 1, height: 18)
                 }
             } else {
@@ -126,15 +129,14 @@ enum CaretLocator {
             }
         }
 
-        let mouse = NSEvent.mouseLocation
         if let window {
-            let clamped = clampPoint(mouse, in: window)
-            anchorPoint = clamped
-            charOffsetX = 0
-            lineOffsetY = 0
-            return CGRect(x: clamped.x, y: clamped.y, width: 1, height: 18)
+            let minX = window.minX + 24
+            let maxX = max(minX, window.maxX - 24)
+            let fallbackX = min(max(window.midX - 200, minX), maxX)
+            let fallbackY = max(window.minY + 40, window.maxY - min(window.height * 0.22, 180))
+            return CGRect(x: fallbackX, y: fallbackY, width: 1, height: 18)
         }
-        return CGRect(origin: mouse, size: CGSize(width: 1, height: 18))
+        return CGRect(origin: NSEvent.mouseLocation, size: CGSize(width: 1, height: 18))
     }
 
     private static func clampPoint(_ point: CGPoint, in window: CGRect) -> CGPoint {
@@ -218,11 +220,25 @@ enum CaretLocator {
         if isTextInputElement(element),
            let elementBounds = elementFrame(of: element),
            isValidElementFallback(elementBounds, window: window) {
+            if let anchor = anchorPoint,
+               elementBounds.insetBy(dx: -8, dy: -8).contains(anchor) {
+                let rawPoint = CGPoint(x: anchor.x + charOffsetX, y: anchor.y + lineOffsetY)
+                let clamped = clampPoint(rawPoint, in: elementBounds)
+                return CGRect(x: clamped.x, y: clamped.y, width: 1, height: 18)
+            }
+            if elementBounds.height <= 44 {
+                return CGRect(
+                    x: elementBounds.minX + 12,
+                    y: elementBounds.midY - 9,
+                    width: 1,
+                    height: 18
+                )
+            }
             return CGRect(
                 x: elementBounds.minX + 12,
-                y: elementBounds.minY + 8,
+                y: elementBounds.maxY - 26,
                 width: 1,
-                height: min(max(elementBounds.height - 16, 16), 24)
+                height: 18
             )
         }
         return nil
@@ -286,6 +302,14 @@ enum CaretLocator {
                         neighborValue,
                         &neighborBoundsRef
                     ) == .success, let neighborBoundsRef, let resolved = rect(from: neighborBoundsRef) {
+                        if cfRange.location > 0 {
+                            return CGRect(
+                                x: resolved.maxX,
+                                y: resolved.minY,
+                                width: 1,
+                                height: resolved.height
+                            )
+                        }
                         return resolved
                     }
                 }
@@ -304,9 +328,13 @@ enum CaretLocator {
         if caret.height <= 0 || caret.height > 120 {
             return false
         }
+        let point = CGPoint(x: caret.minX, y: caret.midY)
+        if !NSScreen.screens.isEmpty,
+           !NSScreen.screens.contains(where: { $0.frame.insetBy(dx: -20, dy: -20).contains(point) }) {
+            return false
+        }
         if let window {
             let expandedWindow = window.insetBy(dx: -40, dy: -40)
-            let point = CGPoint(x: caret.minX, y: caret.midY)
             if !expandedWindow.contains(point) {
                 return false
             }

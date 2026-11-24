@@ -32,6 +32,9 @@ final class SnippetsWindowController: NSObject, NSWindowDelegate {
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.setContentSize(NSSize(width: 780, height: 520))
         window.minSize = NSSize(width: 640, height: 420)
+        window.titlebarAppearsTransparent = true
+        window.titlebarSeparatorStyle = .line
+        window.backgroundColor = Palette.windowBackgroundNSColor
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()

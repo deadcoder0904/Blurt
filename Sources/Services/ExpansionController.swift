@@ -9,6 +9,8 @@ final class ExpansionController: NSObject, @unchecked Sendable {
     private var config = TypingConfig()
     private var configUpdatesTask: Task<Void, Never>?
     private var panel: SuggestionPanel?
+    private var activeCaret: CGRect?
+    private var activeWindow: CGRect?
     private var tap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var retryTimer: Timer?
@@ -193,36 +195,50 @@ final class ExpansionController: NSObject, @unchecked Sendable {
             hidePanel()
             return
         }
+        let isOpening = (self.panel == nil)
         let panel = self.panel ?? SuggestionPanel()
-        if self.panel == nil {
+        if isOpening {
             panel.listView.onChoose = { [weak self] index in
                 self?.choose(index)
             }
             self.panel = panel
             watchClicks()
         }
-        let caret: CGRect
-        let window: CGRect?
-        if let location = CaretLocator.location() {
-            caret = location.caret
-            window = location.window
-        } else {
-            let mouse = NSEvent.mouseLocation
-            caret = CGRect(origin: mouse, size: CGSize(width: 1, height: 16))
-            window = nil
+        if isOpening || activeCaret == nil {
+            if let location = CaretLocator.location() {
+                activeCaret = location.caret
+                activeWindow = location.window
+            } else {
+                let mouse = NSEvent.mouseLocation
+                activeCaret = CGRect(origin: mouse, size: CGSize(width: 1, height: 18))
+                activeWindow = nil
+            }
         }
+        let caret = activeCaret ?? CGRect(origin: NSEvent.mouseLocation, size: CGSize(width: 1, height: 18))
         panel.present(
             items: engine.state.suggestions,
             highlight: engine.state.highlight,
             prefix: config.prefix,
             caret: caret,
-            window: window
+            window: activeWindow,
+            expansionKeySymbol: expansionKeySymbol(for: config.expansionKeyCode)
         )
     }
 
     private func hidePanel() {
         panel?.orderOut(nil)
         panel = nil
+        activeCaret = nil
+        activeWindow = nil
+    }
+
+    private func expansionKeySymbol(for keyCode: Int) -> String {
+        switch keyCode {
+        case 48: return "⇥"
+        case 36: return "↩"
+        case 49: return "␣"
+        default: return "⇥"
+        }
     }
 
     private func watchClicks() {
@@ -242,6 +258,7 @@ final class ExpansionController: NSObject, @unchecked Sendable {
             object: nil,
             queue: .main
         ) { [weak self] _ in
+            CaretLocator.resetAnchor(preserveRecentClick: true)
             self?.dismiss()
         }
     }

@@ -119,8 +119,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let controller = settingsWindowController ?? makeSettings()
         settingsWindowController = controller
         controller.show(pane: pane)
-        controller.window?.makeKeyAndOrderFront(nil)
-        controller.window?.orderFrontRegardless()
+        if let window = controller.window {
+            window.titlebarAppearsTransparent = true
+            window.titlebarSeparatorStyle = .line
+            window.backgroundColor = Palette.windowBackgroundNSColor
+            window.isOpaque = true
+            window.makeKeyAndOrderFront(nil)
+            window.orderFrontRegardless()
+        }
         guard settingsCloseObserver == nil, let window = controller.window else { return }
         settingsCloseObserver = NotificationCenter.default.addObserver(
             forName: NSWindow.willCloseNotification,

@@ -68,19 +68,19 @@ extension AdvancedSettingsView {
                         VStack(spacing: 2) {
                             Text(preset.prefix)
                                 .font(.system(size: 13, weight: isSelected ? .bold : .semibold).monospaced())
-                                .foregroundStyle(isSelected ? Color.primary : Color.secondary)
+                                .foregroundStyle(isSelected ? Color.white : Palette.ink)
                                 .lineLimit(1)
                             Text(preset.name)
                                 .font(.system(size: 10.5, weight: .medium))
-                                .foregroundStyle(isSelected ? Color.secondary : Color(nsColor: .tertiaryLabelColor))
+                                .foregroundStyle(isSelected ? Color.white.opacity(0.84) : Palette.secondaryInk)
                                 .lineLimit(1)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 7)
-                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(isSelected ? Palette.insetFill : Palette.cardFill))
+                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(isSelected ? Palette.brand : Palette.inputFill))
                         .overlay(
                             RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .strokeBorder(isSelected ? Palette.ink.opacity(0.75) : Palette.stroke, lineWidth: isSelected ? 1.25 : 0.75)
+                                .strokeBorder(isSelected ? Color.white.opacity(0.16) : Palette.stroke, lineWidth: 0.75)
                         )
                         .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                     }
@@ -102,20 +102,20 @@ extension AdvancedSettingsView {
                                 .font(.system(size: 12.5, weight: isCustomPrefixActive ? .bold : .semibold))
                                 .lineLimit(1)
                         }
-                        .foregroundStyle(isCustomPrefixActive ? Color.primary : Color.secondary)
+                        .foregroundStyle(isCustomPrefixActive ? Color.white : Palette.ink)
 
                         Text("1–8 chars")
                             .font(.system(size: 10.5, weight: .medium))
-                            .foregroundStyle(isCustomPrefixActive ? Color.secondary : Color(nsColor: .tertiaryLabelColor))
+                            .foregroundStyle(isCustomPrefixActive ? Color.white.opacity(0.84) : Palette.secondaryInk)
                             .lineLimit(1)
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
                     .fixedSize(horizontal: true, vertical: false)
-                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(isCustomPrefixActive ? Palette.insetFill : Palette.cardFill))
+                    .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(isCustomPrefixActive ? Palette.brand : Palette.inputFill))
                     .overlay(
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .strokeBorder(isCustomPrefixActive ? Palette.ink.opacity(0.75) : Palette.stroke, lineWidth: isCustomPrefixActive ? 1.25 : 0.75)
+                            .strokeBorder(isCustomPrefixActive ? Color.white.opacity(0.16) : Palette.stroke, lineWidth: 0.75)
                     )
                     .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 }
@@ -432,6 +432,10 @@ struct BackupSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .listRowBackground(Palette.cardFill)
+        .background(Palette.contentFill)
+        .tint(Palette.brand)
         .frame(width: 640, height: 320)
         .alert("Reset snippets?", isPresented: $confirmResetSnippets) {
             Button("Reset", role: .destructive) {

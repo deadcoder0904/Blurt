@@ -6,22 +6,33 @@ enum Palette {
     static let accent = brand
     static let onBrand = Color.white
 
-    static let prominentButtonFill = dynamic(light: (1.000, 1.000, 1.000), dark: (0.388, 0.388, 0.400))
-    static let prominentButtonForeground = dynamic(light: (0.114, 0.114, 0.122), dark: (0.961, 0.961, 0.969))
-    static let ink = dynamic(light: (0.114, 0.114, 0.122), dark: (0.961, 0.961, 0.969))
+    static let prominentButtonFill = brand
+    static let prominentButtonForeground = Color.white
+    static let ink = dynamic(light: (0.110, 0.110, 0.118), dark: (0.949, 0.949, 0.969))
+    static let secondaryInk = dynamic(light: (0.431, 0.431, 0.451), dark: (0.557, 0.557, 0.576))
 
     static let focus = dynamic(light: (0.204, 0.780, 0.349), dark: (0.188, 0.820, 0.345))
     static let distraction = dynamic(light: (1.000, 0.231, 0.188), dark: (1.000, 0.271, 0.227))
     static let reward = dynamic(light: (1.000, 0.584, 0.000), dark: (1.000, 0.624, 0.039))
 
-    static let contentFill = dynamic(light: (0.961, 0.961, 0.969), dark: (0.110, 0.110, 0.118))
-    static let cardFill = dynamic(light: (1.000, 1.000, 1.000), dark: (0.173, 0.173, 0.180))
-    static let insetFill = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.06, darkAlpha: 0.10)
-    static let iconBadgeFill = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.06, darkAlpha: 0.10)
-    static let track = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.06, darkAlpha: 0.10)
-    static let thumbFill = dynamic(light: (1.000, 1.000, 1.000), dark: (0.388, 0.388, 0.400))
-    static let stroke = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.09, darkAlpha: 0.09)
-    static let strokeStrong = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.18, darkAlpha: 0.18)
+    static let contentFill = dynamic(light: (0.925, 0.925, 0.941), dark: (0.039, 0.039, 0.047))
+    static let cardFill = dynamic(light: (0.965, 0.965, 0.976), dark: (0.102, 0.102, 0.118))
+    static let inputFill = dynamic(light: (1.000, 1.000, 1.000), dark: (0.067, 0.067, 0.078))
+    static let insetFill = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.05, darkAlpha: 0.07)
+    static let iconBadgeFill = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.05, darkAlpha: 0.07)
+    static let track = dynamic(light: (0.000, 0.000, 0.000), dark: (0.067, 0.067, 0.078), lightAlpha: 0.06, darkAlpha: 1)
+    static let thumbFill = brand
+    static let stroke = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.10, darkAlpha: 0.10)
+    static let strokeStrong = dynamic(light: (0.000, 0.000, 0.000), dark: (1.000, 1.000, 1.000), lightAlpha: 0.14, darkAlpha: 0.14)
+
+    static let windowBackgroundNSColor = dynamicNSColor(
+        light: (0.965, 0.965, 0.976),
+        dark: (0.102, 0.102, 0.118)
+    )
+    static let contentNSColor = dynamicNSColor(
+        light: (0.925, 0.925, 0.941),
+        dark: (0.039, 0.039, 0.047)
+    )
 
     private static func dynamic(
         light: (CGFloat, CGFloat, CGFloat),
@@ -29,11 +40,20 @@ enum Palette {
         lightAlpha: CGFloat = 1,
         darkAlpha: CGFloat = 1
     ) -> Color {
-        Color(nsColor: NSColor(name: nil) { appearance in
+        Color(nsColor: dynamicNSColor(light: light, dark: dark, lightAlpha: lightAlpha, darkAlpha: darkAlpha))
+    }
+
+    private static func dynamicNSColor(
+        light: (CGFloat, CGFloat, CGFloat),
+        dark: (CGFloat, CGFloat, CGFloat),
+        lightAlpha: CGFloat = 1,
+        darkAlpha: CGFloat = 1
+    ) -> NSColor {
+        NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [.darkAqua, .vibrantDark, .accessibilityHighContrastDarkAqua]) != nil
             let c = isDark ? dark : light
             return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: isDark ? darkAlpha : lightAlpha)
-        })
+        }
     }
 }
 
@@ -138,7 +158,7 @@ struct DGProminentButtonStyle: ButtonStyle {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .strokeBorder(Palette.strokeStrong, lineWidth: 0.75)
+                    .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
             )
             .opacity(!isEnabled ? 0.38 : (configuration.isPressed ? 0.82 : 1.0))
             .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
@@ -179,7 +199,7 @@ extension View {
             .frame(height: height)
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(Palette.contentFill)
+                    .fill(Palette.inputFill)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
@@ -206,7 +226,7 @@ struct DGSegmentedControl<Item: Hashable & Identifiable>: View {
                     Text(title(item))
                         .font(.system(size: 12, weight: isSelected ? .semibold : .medium))
                         .textCase(nil)
-                        .foregroundStyle(isSelected ? Color.primary : Color.primary.opacity(0.76))
+                        .foregroundStyle(isSelected ? Color.white : Palette.secondaryInk)
                         .lineLimit(1)
                         .padding(.horizontal, 12)
                         .frame(minHeight: 24)

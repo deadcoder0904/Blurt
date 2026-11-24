@@ -84,20 +84,41 @@ final class BlurtLogicTests: XCTestCase {
         XCTAssertEqual(empty.count, 2)
     }
 
-    func testPlacementFlipsNearTheTopAndStaysInset() {
+    func testPlacementPrefersBelowFlipsNearBottomAndAvoidsCorners() {
         let screen = CGRect(x: 0, y: 0, width: 1200, height: 800)
-        let panel = CGSize(width: 380, height: 200)
-        let lowCaret = CGRect(x: 40, y: 80, width: 2, height: 16)
+        let panel = CGSize(width: 400, height: 200)
+
+        let normalCaret = CGRect(x: 200, y: 500, width: 2, height: 16)
+        let normalFrame = SuggestionPlacement.frame(caret: normalCaret, panelSize: panel, screen: screen, window: nil)
+        XCTAssertLessThan(normalFrame.maxY, normalCaret.minY)
+        XCTAssertFalse(normalFrame.intersects(normalCaret))
+
+        let lowCaret = CGRect(x: 200, y: 80, width: 2, height: 16)
         let lowFrame = SuggestionPlacement.frame(caret: lowCaret, panelSize: panel, screen: screen, window: nil)
         XCTAssertGreaterThan(lowFrame.minY, lowCaret.maxY)
-
-        let highCaret = CGRect(x: 40, y: 760, width: 2, height: 16)
-        let highFrame = SuggestionPlacement.frame(caret: highCaret, panelSize: panel, screen: screen, window: nil)
-        XCTAssertLessThan(highFrame.maxY, highCaret.minY)
+        XCTAssertFalse(lowFrame.intersects(lowCaret))
 
         let edgeCaret = CGRect(x: 1100, y: 400, width: 2, height: 16)
         let edgeFrame = SuggestionPlacement.frame(caret: edgeCaret, panelSize: panel, screen: screen, window: nil)
         XCTAssertLessThanOrEqual(edgeFrame.maxX, screen.maxX - SuggestionPlacement.margin)
+        XCTAssertFalse(edgeFrame.intersects(edgeCaret))
+
+        let bottomRightCaret = CGRect(x: 1180, y: 10, width: 2, height: 16)
+        let bottomRightFrame = SuggestionPlacement.frame(caret: bottomRightCaret, panelSize: panel, screen: screen, window: nil)
+        XCTAssertLessThanOrEqual(bottomRightFrame.maxX, screen.maxX - SuggestionPlacement.cornerClearance)
+        XCTAssertGreaterThanOrEqual(bottomRightFrame.minY, screen.minY + SuggestionPlacement.cornerClearance)
+        XCTAssertFalse(bottomRightFrame.intersects(bottomRightCaret))
+
+        let topLeftCaret = CGRect(x: 10, y: 775, width: 2, height: 16)
+        let topLeftFrame = SuggestionPlacement.frame(caret: topLeftCaret, panelSize: panel, screen: screen, window: nil)
+        XCTAssertGreaterThanOrEqual(topLeftFrame.minX, screen.minX + SuggestionPlacement.cornerClearance)
+        XCTAssertLessThanOrEqual(topLeftFrame.maxY, screen.maxY - SuggestionPlacement.cornerClearance)
+        XCTAssertFalse(topLeftFrame.intersects(topLeftCaret))
+
+        let shortScreen = CGRect(x: 0, y: 0, width: 1200, height: 260)
+        let midCaret = CGRect(x: 400, y: 120, width: 2, height: 18)
+        let nonOverlapFrame = SuggestionPlacement.frame(caret: midCaret, panelSize: panel, screen: shortScreen, window: nil)
+        XCTAssertFalse(nonOverlapFrame.intersects(midCaret))
 
         let tightWindow = CGRect(x: 100, y: 100, width: 200, height: 80)
         XCTAssertEqual(
